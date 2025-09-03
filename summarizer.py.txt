@@ -1,0 +1,20 @@
+from transformers import pipeline
+
+summarizer = pipeline("summarization")
+
+text = """Here is a poem on self-love:
+To the stranger in the mirror, a familiar face,
+I greet you with open arms, a welcoming embrace.
+For years I sought love in mirrors of another's view,
+Ignoring the one who knew my heart, loving me true.
+But the feast on my life is a table set for one,
+With wine of my spirit and bread of my undone. 
+I will love the stranger who was always my own,
+A journey back to myself, seeds of kindness sown.
+To accept the past, every mistake, every tear,
+To look in the mirror and whisper, "I am here."
+For the journey inward, the struggle and the fight,
+Is the truest love story, bathed in inner light."""
+
+summary = summarizer(text, max_length=50, min_length=25, do_sample=False)
+print("Summary:", summary[0]['summary_text'])
